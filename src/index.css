@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-arabic: "Noto Kufi Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+    --ccd-navy: #263A7C;
+    --ccd-navy-deep: #182756;
+    --ccd-sapphire: #2D50A7;
+    --ccd-gold: #C9933B;
+    --ccd-gold-light: #DFB464;
+    --ccd-bronze: #B55E22;
+    --ccd-emerald: #0F766E;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  html[dir="rtl"] {
+    font-family: var(--font-arabic);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  html[dir="rtl"] .font-display {
+    font-family: var(--font-arabic);
+  }
+}
+
+@layer utilities {
+  .container-ccd {
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-ccd {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-ccd {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .luxury-ease {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-luxury {
+    transition:
+      box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 2px 12px -4px rgba(24, 28, 36, 0.06);
+  }
+
+  .card-luxury:hover {
+    box-shadow:
+      0 20px 42px -16px rgba(38, 58, 124, 0.2),
+      0 0 0 1px rgba(201, 147, 59, 0.22);
+  }
+
+  .dark .card-luxury {
+    box-shadow: 0 4px 16px -6px rgba(0, 0, 0, 0.45);
+  }
+
+  .dark .card-luxury:hover {
+    box-shadow:
+      0 22px 44px -14px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(223, 180, 100, 0.28);
+  }
+
+  .card-media-img {
+    transition: filter 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .card-media-img {
+    filter: brightness(1.05) contrast(1.02);
+  }
+
+  .card-media-veil {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(223, 180, 100, 0.14) 0%, transparent 48%, rgba(38, 58, 124, 0.16) 100%);
+    opacity: 0;
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .group:hover .card-media-veil {
+    opacity: 1;
+  }
+
+  @keyframes modalFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .animate-modal-in {
+    animation: modalFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

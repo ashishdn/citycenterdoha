@@ -1,0 +1,6 @@
+{
+  "name": "City Center Doha",
+  "description": "City Center Doha — Premier shopping, luxury retail, fine dining, cinema, and hospitality destination in the heart of West Bay, Doha, Qatar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
